@@ -17,6 +17,12 @@ const sectionLinks = [
 
 const pageLinks = [{ label: 'About', href: '/about' }]
 
+// The retailer dashboard is a separate app (bottlebrain-dashboard →
+// app.bottlebrain.io). Kept out of pageLinks and styled as a quiet ghost
+// button so it sits with the action cluster without competing with the
+// demo CTA — visitors are prospects, log-in is for shops we already have.
+const LOGIN_URL = 'https://app.bottlebrain.io/login'
+
 /*
  * The pill adapts to what's underneath it: dark glass over the dark
  * sections (hero, analytics, footer — anything tagged [data-nav-dark])
@@ -111,7 +117,12 @@ export default function Navbar() {
           <Wordmark className="text-xl" />
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        {/* lg, not md: the full row (wordmark + 5 links + 2 buttons) needs
+            ~790px of pill and only has ~680 at the md floor — at 768 the
+            links wrapped to two lines and collided with the wordmark
+            (pre-existing; the Log in button made it worse). 768–1023 now
+            gets the mobile sheet instead, which fits everything. */}
+        <div className="hidden lg:flex items-center gap-8 whitespace-nowrap">
           {sectionLinks.map((link) => (
             <a
               key={link.href}
@@ -150,23 +161,37 @@ export default function Navbar() {
               />
             </a>
           ))}
-          {/* 150ms: quick enough that the inversion's low-contrast
-              midpoint lasts ~2 frames, slow enough to feel eased */}
-          <a
-            href="/#demo"
-            className={`text-sm font-semibold px-5 py-2.5 rounded-full cursor-pointer transition-colors duration-150 ${
-              light
-                ? 'bg-wine-800 text-white hover:bg-wine-900'
-                : 'bg-cream-50 text-wine-900 hover:bg-white'
-            }`}
-          >
-            Get a Demo
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={LOGIN_URL}
+              className={`text-sm font-semibold px-4 py-2.5 rounded-full border cursor-pointer transition-colors duration-150 ${
+                light
+                  ? 'border-wine-900/25 text-wine-900 hover:bg-wine-900/[0.06]'
+                  : 'border-white/25 text-white/90 hover:bg-white/10'
+              }`}
+            >
+              Log in
+            </a>
+            {/* 150ms: quick enough that the inversion's low-contrast
+                midpoint lasts ~2 frames, slow enough to feel eased */}
+            <a
+              href="/#demo"
+              // border-transparent: matches Log in's 1px border so both
+              // pills are the same height
+              className={`text-sm font-semibold px-5 py-2.5 rounded-full border border-transparent cursor-pointer transition-colors duration-150 ${
+                light
+                  ? 'bg-wine-800 text-white hover:bg-wine-900'
+                  : 'bg-cream-50 text-wine-900 hover:bg-white'
+              }`}
+            >
+              Get a Demo
+            </a>
+          </div>
         </div>
 
         <button
           onClick={() => setOpen(!open)}
-          className={`md:hidden p-1 transition-colors duration-200 cursor-pointer ${
+          className={`lg:hidden p-1 transition-colors duration-200 cursor-pointer ${
             light ? 'text-ink-900' : 'text-white'
           }`}
           aria-label="Toggle menu"
@@ -183,7 +208,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden mx-auto max-w-5xl mt-2 rounded-3xl bg-cream-50 shadow-xl p-6 space-y-1"
+            className="lg:hidden mx-auto max-w-5xl mt-2 rounded-3xl bg-cream-50 shadow-xl p-6 space-y-1"
           >
             {sectionLinks.map((link) => (
               <a
@@ -212,6 +237,13 @@ export default function Navbar() {
               className="block mt-4 text-center bg-wine-800 text-white py-3 rounded-full font-semibold hover:bg-wine-900 transition-colors"
             >
               Get a Demo
+            </a>
+            <a
+              href={LOGIN_URL}
+              onClick={() => setOpen(false)}
+              className="block mt-2 text-center border border-ink-900/20 text-ink-900 py-3 rounded-full font-semibold hover:bg-ink-900/[0.04] transition-colors"
+            >
+              Log in
             </a>
           </motion.div>
         )}
