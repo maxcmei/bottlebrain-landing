@@ -10,15 +10,23 @@ const CELLAR_LANES = makeLanes(12, 131, { maxSize: 8, peak: [0.6, 0.85], gold: 0
 /* The page is one letter, written the way Max & Marco would actually
    write it. Copy approved by Max before ship — don't "polish" it into
    marketing language, and don't add structure (heroes, stats, chapter
-   numbers). The plainness is the point. */
+   numbers). The plainness is the point.
+
+   Framing constraint (7/29/26): Mark is the OWNER of our first shop, not
+   "Max's dad." Prospects read this page, and a competing Charlotte
+   retailer who learns the reference shop is family-owned by the vendor
+   discounts the whole proof point. Keep Mark named and keep him human —
+   the letter needs him — just don't state the relation. Don't reintroduce
+   it. (Never deny it if someone asks directly; see the outreach kit's
+   Objection Handling for the honest one-sentence answer.) */
 const paragraphs = [
   `BottleBrain didn't start as a startup. It started as a favor.`,
 
-  `Max's dad, Mark, runs a fine-wine shop in Charlotte called Petit
-  Philippe. If you've ever been in a good wine shop, you've probably met
-  someone like Mark. You mention dinner plans, he asks a couple
-  questions, and somehow you leave with exactly the right bottle. People
-  drive across town for that.`,
+  `Mark runs a fine-wine shop in Charlotte called Petit Philippe, and
+  we've known him a long time. If you've ever been in a good wine shop,
+  you've probably met someone like Mark. You mention dinner plans, he asks
+  a couple questions, and somehow you leave with exactly the right bottle.
+  People drive across town for that.`,
 
   `His website couldn't do any of it. Same bottles, technically. But
   the shop that could help you discover the perfect $40 Barolo was
