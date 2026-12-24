@@ -1,5 +1,4 @@
-// The demo form. It sends through the same EmailJS account, template and field names as components/DemoForm.jsx, so requests land in the same inbox.
-// If those ever change, change them in both files.
+// The demo form on the homepage and on Contact. These EmailJS values are live: they decide which inbox requests land in.
 import { $, listen } from './kit.js'
 const SERVICE_ID = 'service_mwfwa1j',
   TEMPLATE_ID = 'template_0i3svqi',

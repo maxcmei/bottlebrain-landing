@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>The story of BottleBrain — built inside a Charlotte wine shop</title>
     <meta name="description" content="BottleBrain started behind the counter at Petit Philippe, a fine-wine shop in Charlotte, NC. Two UNC students built an AI sommelier for one real store — this is the short version of how." />
-    <meta name="theme-color" content="#160308" />
+    <meta name="theme-color" content="#f3a08c" />
     <link rel="canonical" href="https://www.bottlebrain.io/about" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -64,12 +64,50 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,340..640;1,9..144,340..640&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Epilogue:wght@800&family=Rethink+Sans:wght@400..700&family=Hedvig+Letters+Serif:opsz@12..24&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Hold the page until the lettering is here, so nothing changes size once you can see it. Three seconds at most.
+      document.documentElement.classList.add('wait')
+      setTimeout(() => document.documentElement.classList.remove('wait'), 3000)
+      for (const f of ['400 17px "Rethink Sans"', '800 21px "Epilogue"']) document.fonts.load(f).catch(() => {})
+    </script>
+    <link rel="preload" as="image" href="/art/glass-mark.png" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/src/home/base.css" />
+    <link rel="stylesheet" href="/src/home/page.css" />
+    <link rel="stylesheet" href="/src/home/pages.css" />
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/about-main.jsx"></script>
+  <body data-page="about">
+    <a class="skip" href="#page" data-to="page">Skip to the page</a>
+    <div id="dock"></div>
+    <main id="page" tabindex="-1">
+      <!-- One letter, in Max and Marco's words, approved by Max. Don't polish it into marketing language and don't add structure around it.
+           Mark is the owner of our first shop. Keep him named and human, and don't state any family relation. -->
+      <section class="ab" id="top" style="--tn: #f3a08c">
+        <div class="wrap">
+          <h1>Hi — we’re Max and Marco.</h1>
+          <p class="lede">A note from the founders</p>
+          <article class="ltr sheet">
+            <p>BottleBrain didn’t start as a startup. It started as a favor.</p>
+            <p>Mark runs a fine-wine shop in Charlotte called Petit Philippe, and we’ve known him a long time. If you’ve ever been in a good wine shop, you’ve probably met someone like Mark. You mention dinner plans, he asks a couple questions, and somehow you leave with exactly the right bottle. People drive across town for that.</p>
+            <p>His website couldn’t do any of it. Same bottles, technically. But the shop that could help you discover the perfect $40 Barolo was reduced to a grid of labels and a search bar online. None of what made the shop special translated virtually.</p>
+            <p>Between classes at UNC, we built Philippe: an AI sommelier that reads the shop’s live inventory and talks to customers the way Mark does. It asks what you’re cooking. It sticks to your budget. If a bottle just sold out, it says so and offers to have Mark order one for you.</p>
+            <p>The first versions were bad in ways only a wine merchant could explain, and Mark explained them, loudly. That’s how it got better. Every week Mark found something new that was wrong, and every week we fixed it. Today Philippe helps customers every day, and Petit Philippe keeps selling wine long after the lights go off.</p>
+            <p>We think every independent wine shop deserves this. Not a chatbot with a wine sticker on it, but a sommelier that’s fluent in your shelves and your voice. Independent shops already have the expertise. We just think their websites should too.</p>
+            <p>If you run a store and want to learn more, email us at <a href="mailto:team@bottlebrain.io">team@bottlebrain.io</a>. It’ll be one of us who answers. Usually within a day.</p>
+            <p>Thanks for reading,</p>
+            <p class="sig">Max &amp; Marco</p>
+            <ul class="fnd">
+              <li><a href="https://www.linkedin.com/in/maxmeissner/" target="_blank" rel="noopener noreferrer" aria-label="Max Meissner on LinkedIn"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4" /></svg>Max Meissner</a></li>
+              <li><a href="https://www.linkedin.com/in/marconvolpe/" target="_blank" rel="noopener noreferrer" aria-label="Marco Volpe on LinkedIn"><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4" /></svg>Marco Volpe</a></li>
+            </ul>
+            <p>P.S. Philippe is on the floor at <a href="https://www.petitphilippe.com" target="_blank" rel="noopener noreferrer">petitphilippe.com</a> right now — go say hi and ask him something tricky.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <div id="veil" aria-hidden="true"></div>
+    <script type="module" src="/src/home/pages.js"></script>
   </body>
 </html>

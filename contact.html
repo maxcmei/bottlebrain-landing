@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Contact BottleBrain — talk to a founder</title>
     <meta name="description" content="Questions about BottleBrain? Email team@bottlebrain.io or book a live demo on your own wine catalog. A founder answers — usually the same day." />
-    <meta name="theme-color" content="#160308" />
+    <meta name="theme-color" content="#bfe3dc" />
     <link rel="canonical" href="https://www.bottlebrain.io/contact" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -48,12 +48,50 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,340..640;1,9..144,340..640&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Epilogue:wght@800&family=Rethink+Sans:wght@400..700&family=Hedvig+Letters+Serif:opsz@12..24&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Hold the page until the lettering is here, so nothing changes size once you can see it. Three seconds at most.
+      document.documentElement.classList.add('wait')
+      setTimeout(() => document.documentElement.classList.remove('wait'), 3000)
+      for (const f of ['400 17px "Rethink Sans"', '800 21px "Epilogue"']) document.fonts.load(f).catch(() => {})
+    </script>
+    <link rel="preload" as="image" href="/art/glass-mark.png" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/src/home/base.css" />
+    <link rel="stylesheet" href="/src/home/page.css" />
+    <link rel="stylesheet" href="/src/home/pages.css" />
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/contact-main.jsx"></script>
+  <body data-page="contact">
+    <a class="skip" href="#page" data-to="page">Skip to the page</a>
+    <div id="dock"></div>
+    <main id="page" tabindex="-1">
+      <section class="ct" id="top" style="--tn: #bfe3dc">
+        <div class="wrap">
+          <div>
+            <h1>Talk to a human.</h1>
+            <p class="lede">BottleBrain is two founders and one very opinionated wine merchant. However you reach out, a real person answers.</p>
+          </div>
+          <ul class="ways sheet">
+            <li>
+              <h2>Email us</h2>
+              <p>Goes straight to Max and Marco — no ticket queue on the other end. Same-day replies, usually.</p>
+              <a class="more" href="mailto:team@bottlebrain.io"><b>team@bottlebrain.io</b><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </li>
+            <li>
+              <h2>See it working right now</h2>
+              <p>The best demo already exists. Philippe is answering customers at Petit Philippe in Charlotte as you read this — open the shop and ask him something hard.</p>
+              <a class="more" href="https://www.petitphilippe.com" target="_blank" rel="noopener noreferrer"><b>Chat with Philippe live</b><svg class="i" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </li>
+            <li>
+              <h2>In the Carolinas?</h2>
+              <p>We’re based between Chapel Hill and Charlotte. If your shop is drivable, we’ll come to you — laptop, demo, and all.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <div id="veil" aria-hidden="true"></div>
+    <script type="module" src="/src/home/pages.js"></script>
   </body>
 </html>
