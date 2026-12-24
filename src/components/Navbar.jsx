@@ -3,16 +3,17 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Wordmark from './Wordmark'
 
-// Absolute paths (/#section) so the nav works from subpages too;
-// on the home page the browser still treats them as same-page anchors.
-// Two groups on purpose: sectionLinks scroll the home page, pageLinks
-// leave it — a thin divider keeps that distinction visible. Future
-// subpages (pricing, comparisons, …) belong in pageLinks.
+// This bar is for About and Contact; the homepage has its own
+// (src/home/kit.js). sectionLinks open the homepage's feature pages, so
+// keep them in step with FEATURES there. A thin divider separates them
+// from pageLinks, where future subpages (pricing, comparisons, …) belong.
 const sectionLinks = [
-  { label: 'How it Works', href: '/#how-it-works' },
-  { label: 'Features', href: '/#features' },
-  { label: 'Analytics', href: '/#analytics' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'Questions', href: '/#questions' },
+  { label: 'Photos', href: '/#scanning' },
+  { label: 'Descriptions', href: '/#descriptions' },
+  { label: 'Requests', href: '/#requests' },
+  { label: 'Customers', href: '/#customers' },
+  { label: 'Emails', href: '/#emails' },
 ]
 
 const pageLinks = [{ label: 'About', href: '/about' }]
@@ -122,7 +123,7 @@ export default function Navbar() {
             links wrapped to two lines and collided with the wordmark
             (pre-existing; the Log in button made it worse). 768–1023 now
             gets the mobile sheet instead, which fits everything. */}
-        <div className="hidden lg:flex items-center gap-8 whitespace-nowrap">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-5 whitespace-nowrap">
           {sectionLinks.map((link) => (
             <a
               key={link.href}

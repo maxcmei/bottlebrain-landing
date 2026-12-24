@@ -2,10 +2,12 @@ import Wordmark from './Wordmark'
 import { CellarRack, BubbleField, FOOTER_LANES } from './cellar'
 
 const links = [
-  { label: 'How it Works', href: '/#how-it-works' },
-  { label: 'Features', href: '/#features' },
-  { label: 'Analytics', href: '/#analytics' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'Questions', href: '/#questions' },
+  { label: 'Photos', href: '/#scanning' },
+  { label: 'Descriptions', href: '/#descriptions' },
+  { label: 'Requests', href: '/#requests' },
+  { label: 'Customers', href: '/#customers' },
+  { label: 'Emails', href: '/#emails' },
   { label: 'Get a Demo', href: '/#demo' },
 ]
 

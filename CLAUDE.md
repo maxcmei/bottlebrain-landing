@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 Marketing site for **bottlebrain.io** (BottleBrain — AI sommelier for independent wine shops).
-Vite + React + Tailwind + framer-motion, zero backend. Pushing to `main` deploys via Vercel.
+Vite, zero backend. The homepage is plain JS and CSS in `src/home`; About and Contact are
+React + Tailwind + framer-motion. Pushing to `main` deploys via Vercel.
 
 ## Commands
 
@@ -11,7 +12,28 @@ npm run dev      # local dev server
 npm run build    # production build (run before pushing)
 ```
 
-## Architecture notes (non-obvious, load-bearing)
+## Homepage (`src/home`)
+
+- `main.js` puts the page together and handles getting around. The homepage and the six feature
+  pages (`/#questions`, `/#scanning`, …) are one HTML file. The feature list is `FEATURES` in
+  `kit.js`; the About/Contact menu and footer repeat it, so change them together.
+- Each file in `m/` is one section and exports `css`, `html` and `start(el)`. Anything that
+  keeps running must go through `loop`, `listen`, `once` or `onLeave` from `kit.js`, so it stops
+  off screen and gets cleaned up when you move to another page.
+- **The bar never moves, hides or changes shape.** Clear at the very top, frosted after that.
+  The frosted layer is 2.4× the bar's height and masked back to size on purpose: Chrome only
+  blurs what is directly behind it, so a bar-sized one flashes as bright things cross its edge.
+- **Don't hold the page still.** Only "Watch one bottle" does, for one screen, on computers only
+  (`HOLD` in `kit.js`), plus the stacked emails. Everything else plays on its own clock with
+  `reel()` while the page scrolls freely.
+- `--dock` is the bar's height. Anything sticky starts below it.
+- `ask.js` is the demo form. It uses the same EmailJS account, template and field names as
+  `DemoForm.jsx`, which the Contact page still uses. Change both or neither.
+- The wines, names, prices and counts are examples (`data.js`), and the footer says so.
+- The old homepage (`App.jsx`, `Hero`, `HowItWorks`, `Features`, `Analytics`, `Testimonial`, `FAQ`,
+  `ChatDemo`) is no longer loaded by anything.
+
+## Architecture notes for About and Contact (non-obvious, load-bearing)
 
 - **Ambient layering trick**: `BubbleField page` (cellar.jsx) renders first with no z-index.
   Dark sections (hero, analytics, demo card, footer) are *positioned* so they slide over it;
