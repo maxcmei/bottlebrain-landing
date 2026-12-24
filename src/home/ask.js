@@ -1,4 +1,6 @@
 // The demo form on the homepage and on Contact. These EmailJS values are live: they decide which inbox requests land in.
+// The sending code is imported up front on purpose. Fetched on submit, it was missing for any tab opened before a site update, and the request was lost.
+import emailjs from '@emailjs/browser'
 import { $, listen } from './kit.js'
 const SERVICE_ID = 'service_mwfwa1j',
   TEMPLATE_ID = 'template_0i3svqi',
@@ -44,7 +46,6 @@ export function wireAsk(root) {
     button.disabled = true
     said.textContent = 'Sending…'
     try {
-      const { default: emailjs } = await import('@emailjs/browser')
       await emailjs.send(
         SERVICE_ID,
         TEMPLATE_ID,
@@ -61,10 +62,15 @@ export function wireAsk(root) {
       form.hidden = true
       said.classList.add('done')
       said.innerHTML = '<b>You’re on the list.</b>We’ll be in touch within a day to set up your walkthrough.'
-    } catch {
+    } catch (err) {
+      console.warn('Demo request not sent:', err?.status, err?.text || err?.message)
       button.disabled = false
       said.innerHTML =
         'Something went wrong. Please email us directly at <a href="mailto:team@bottlebrain.io">team@bottlebrain.io</a>.'
+      // The link opens an email with what they typed, so nobody has to write it twice.
+      const body = `Full name: ${value('ask-name')}\r\nShop name: ${value('ask-shop')}\r\nEmail: ${value('ask-mail')}`
+      $('a', said).href =
+        `mailto:team@bottlebrain.io?subject=${encodeURIComponent('Demo request')}&body=${encodeURIComponent(body)}`
     }
   })
 }
