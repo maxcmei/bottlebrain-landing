@@ -43,10 +43,13 @@ npm run build    # production build (run before pushing)
 
 ## Worth knowing
 
-- **Testimonial quote is invented** (attributed to Mark, Petit Philippe) — get his approval
-  or a real quote before treating it as fact.
+- **No testimonial on the site.** The old React `Testimonial.jsx` has an invented quote attributed to
+  Mark: never bring it back. A real quote needs Mark's approval first.
 - **SEO**: canonical is `https://www.bottlebrain.io/`; JSON-LD (Organization/WebSite/
-  SoftwareApplication) in index.html; robots.txt + sitemap.xml in public/.
+  SoftwareApplication) in index.html; robots.txt + sitemap.xml in public/. Update a page's `lastmod`
+  in the sitemap when its content changes.
+- What the product can do today, and what is switched on: `docs/STATE.md` in decantdv1. Check it before
+  adding a claim.
 
 ## Working agreements
 
