@@ -1,9 +1,8 @@
 // One Tuesday. You get one bar, because you can only do one thing at a time. BottleBrain gets four, and they overlap.
 // The light outside changes with the clock, and one short line says what's going on.
-import { $, once, calm, listen, onLeave, clamp, mix, buyers } from '../kit.js'
+import { $, once, calm, listen, onLeave, clamp, mix } from '../kit.js'
 const A = 9,
   B = 21,
-  n = buyers('briar').length,
   pc = (h) => ((h - A) / (B - A)) * 100
 const YOU = [
   [9, 10.4, 'Scan the delivery', 1],
@@ -33,13 +32,11 @@ const ASKED = [
   [18.1, 'Thai food?'],
   [19.7, 'Something cold?'],
 ]
+// Three lines for the whole day. The clock moves fast, so each line has to stay long enough to read.
 const SAY = [
   [9, 'You’re unpacking. The photos are already getting cleaned up.'],
-  [11.1, 'You’re with a customer. BottleBrain’s doing four things.'],
-  [13, 'You read them over and change two words.'],
-  [14.4, `You’re back with customers. ${n} Pinot buyers just got found.`],
-  [17, 'You press send.'],
-  [18.2, 'You’re home. Your website is still answering.'],
+  [11.1, 'You’re with a customer. BottleBrain’s doing the rest.'],
+  [18, 'You’re home. Your website is still answering.'],
 ]
 const SKY = [
   [9, 255, 221, 176],
@@ -76,7 +73,8 @@ export function start(el) {
     say = $('.nw p', el),
     ag = $('.ag2', el),
     ct = $('.ct2', el),
-    LEN = 7600
+    LEN = 7600,
+    LEAD = 900
   let live = true,
     run = 0,
     said = -1,
@@ -122,13 +120,17 @@ export function start(el) {
     ag.classList.remove('on')
     S.style.setProperty('--ho', 1)
     let p = 0,
-      last = 0
+      last = 0,
+      lead = LEAD // the clock holds at nine for a beat, so the first line gets read too
     const f = (t) => {
       if (!live || me !== run) return
       const dt = Math.min(220, last ? t - last : 16)
       last = t
       const r = S.getBoundingClientRect()
-      if (r.bottom > 0 && r.top < innerHeight) p = Math.min(1, p + dt / LEN)
+      if (r.bottom > 0 && r.top < innerHeight) {
+        if (lead > 0) lead -= dt
+        else p = Math.min(1, p + dt / LEN)
+      }
       at(mix(A, B, p))
       if (p < 1) requestAnimationFrame(f)
       else {

@@ -182,14 +182,17 @@ const label = (ring, room, i, name) => {
 export const css = `
 .h1n{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(98px,14svh,164px);--ink:#2a0d16;--soft:#57232f;--line:rgba(60,10,25,.2);color:var(--ink)}.h1n>*{position:relative;z-index:2}.h1n h1{max-width:none}.h1n .lede{max-width:37em;color:var(--ink)}.h1n>.btn{margin-top:22px}
 .h1n .stg1{position:absolute;inset:0;z-index:0;--iw:calc(var(--ih)*2100/928)}.h1n .rm1{position:absolute;inset:0;opacity:0}.h1n .rm1.was{opacity:1}.h1n .rm1.on{opacity:1;z-index:1;transition:opacity 1.1s ease}.h1n .rm1 i{position:absolute;bottom:0;height:calc(var(--ih) + 1px);width:calc(50% - var(--iw)/2 + 1px)}.h1n .rm1 i+i{right:0}.h1n .rm1 i:first-child{left:0}.h1n .rm1 img{position:absolute;left:50%;bottom:0;height:var(--ih);width:auto;max-width:none;aspect-ratio:2100/928;translate:-50% 0}
-.h1n .lbs{position:absolute;z-index:2;left:50%;bottom:0;height:var(--ih);aspect-ratio:2100/928;translate:-50% 0}.h1n .lbs canvas{position:absolute}.h1n .lbs button{position:absolute;border-radius:20px;cursor:text}.h1n .nm{position:absolute;z-index:3;border:0;padding:0;margin:0;background:none;color:transparent;text-align:center;font-family:"Hedvig Letters Serif",serif;line-height:1.2;outline:none;letter-spacing:0}.h1n .nm::selection{background:rgba(139,18,56,.18);color:transparent}
+.h1n .lbs{position:absolute;z-index:2;left:50%;bottom:0;height:var(--ih);aspect-ratio:2100/928;translate:-50% 0}.h1n .rm1 i,.h1n .rm1 img,.h1n .lbs{transition:opacity .45s}.h1n .wait{opacity:0}.h1n .lbs canvas{position:absolute}.h1n .lbs button{position:absolute;border-radius:20px;cursor:text}.h1n .nm{position:absolute;z-index:3;border:0;padding:0;margin:0;background:none;color:transparent;text-align:center;font-family:"Hedvig Letters Serif",serif;line-height:1.2;outline:none;letter-spacing:0}.h1n .nm::selection{background:rgba(139,18,56,.18);color:transparent}
 .h1n .who{position:absolute;left:var(--wx,0);top:var(--wy,0);width:var(--wd,230px);translate:0 -50%;text-align:left;pointer-events:none}.h1n .who.lf{text-align:right}.h1n .who b,.h1n .who span{display:block;opacity:0;transform:translateY(6px);transition:opacity .28s,transform .28s}.h1n .who b{font-weight:500;font-size:25px;letter-spacing:-.035em;line-height:1.1}.h1n .who span{font-size:16.5px;line-height:1.38;letter-spacing:-.01em;margin-top:5px;text-wrap:balance}.h1n .who.on b,.h1n .who.on span{opacity:1;transform:none;transition:opacity .5s .32s,transform .7s cubic-bezier(.16,1,.3,1) .32s}.h1n .who.on span{transition-delay:.42s}
 .h1n .who i{position:absolute;top:50%;left:calc(100% + 16px);width:var(--wl,60px);height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .28s}.h1n .who i::after{content:"";position:absolute;right:-4px;top:-3.25px;width:8px;height:8px;border-radius:50%;background:currentColor}.h1n .who:not(.lf) i{left:auto;right:calc(100% + 16px);transform-origin:100% 50%}.h1n .who:not(.lf) i::after{right:auto;left:-4px}.h1n .who.on.ln i{transform:scaleX(1);transition:transform .55s cubic-bezier(.5,0,.1,1)}
 @media(max-height:520px) and (min-width:560px){.h1n{min-height:600px;padding-top:84px}}@media(max-width:860px){.h1n h1,.h1n .lede{padding-inline:20px}}
 .h1n.sm .who{position:relative;left:auto;top:auto;translate:none;width:min(19em,100% - 48px);text-align:center;margin-top:20px;min-height:74px;z-index:2}.h1n.sm .who b{font-size:20px}.h1n.sm .who span{font-size:15.5px;margin-top:2px}.h1n.sm .who i{display:none}
 `
 export const html = `<section class="hero h1n" id="top"><h1>Every bottle has somebody’s name on it.</h1><p class="lede">BottleBrain helps you tell the right people when their kind of wine comes in, and helps everyone else find theirs on your website.</p>${demo()}
-<div class="who lf" aria-hidden="true"><b></b><span></span><i></i></div><div class="stg1" role="img" aria-label="Five wine bottles with customers’ names printed on their labels">${ROOMS.map((r, i) => `<div class="rm1${i ? '' : ' on'}" data-r="${r}" style="background:linear-gradient(90deg,${STOPS[r].t.map((c, j) => `${c} calc(50% + var(--iw)*${(j / 13 - 0.5).toFixed(4)})`).join(',')})"><i style="background:linear-gradient(${STOPS[r].l.join(',')})"></i><i style="background:linear-gradient(${STOPS[r].r.join(',')})"></i><img ${i ? 'data-' : ''}src="/art/stage-${r}.webp" alt=""></div>`).join('')}<div class="lbs" aria-hidden="true"></div></div><input class="nm" hidden maxlength="10" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Your name, for the label"></section>`
+<div class="who lf" aria-hidden="true"><b></b><span></span><i></i></div><div class="stg1" role="img" aria-label="Five wine bottles with customers’ names printed on their labels">${ROOMS.map((r, i) => `<div class="rm1${i ? '' : ' on'}" data-r="${r}" style="background:linear-gradient(90deg,${STOPS[r].t.map((c, j) => `${c} calc(50% + var(--iw)*${(j / 13 - 0.5).toFixed(4)})`).join(',')})">${[STOPS[r].l, STOPS[r].r].map((c) => `<i${i ? '' : ' class="wait"'} style="background:linear-gradient(${c.join(',')})"></i>`).join('')}<img ${i ? 'data-' : 'class="wait" fetchpriority="high" '}src="/art/stage-${r}.webp" alt=""></div>`).join('')}<div class="lbs wait" aria-hidden="true"></div></div><input class="nm" hidden maxlength="10" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Your name, for the label"></section>`
+// Settles once the opening's own pictures are in, so the rest of the page can start on its own.
+let mine1 = Promise.resolve()
+export const arrived = () => mine1
 export async function start(el) {
   const H = $('.h1n', el),
     S = $('.stg1', el),
@@ -200,6 +203,7 @@ export async function start(el) {
     room = 0,
     ih = 0
   onLeave(() => (live = false))
+  band.fetchPriority = 'high'
   band.src = '/art/stage-band.webp'
   const cv = RINGS.map((r) => {
       const c = document.createElement('canvas'),
@@ -264,11 +268,6 @@ export async function start(el) {
       void who.offsetWidth
       who.classList.add('on')
     }
-  await Promise.all([
-    band.decode().catch(() => {}),
-    document.fonts.load('60px "Hedvig Letters Serif"').catch(() => {}),
-  ])
-  if (!live) return
   // Angle a (radians, 0 faces you) to a place on the bottle, for the top and bottom edge of the paper.
   const at = (l, a) => {
     const f = clamp((a / (Math.PI / 180) + 90) / 5, 0, 35.999),
@@ -351,9 +350,6 @@ export async function start(el) {
     }
     requestAnimationFrame(f)
   }
-  cv.forEach((o, i) => {
-    o.now = label(RINGS[i], ROOMS[0], i, pick(i))
-  })
   // Your name on a bottle. The box you type in is invisible and sits exactly over the name, so the cursor blinks on the label itself.
   const over = () => {
     const i = mine?.i
@@ -416,10 +412,7 @@ export async function start(el) {
       tell(i, 700)
     }
   })
-  cv.forEach((o, i) => {
-    listen(o.b, 'pointerdown', (e) => e.preventDefault())
-    listen(o.b, 'click', () => own(i))
-  })
+  // Work out every size right away, before anything is on screen. The pictures can take their time; their place is already kept.
   sized(H, (w, h) => {
     const phone = small1(),
       btn = $('.btn:not(.small)', H),
@@ -493,6 +486,22 @@ export async function start(el) {
     }
     over()
   })
+  // The bottles and their labels fade in together once both are here.
+  const first1 = $('img', rooms[0])
+  mine1 = Promise.all([
+    first1.decode().catch(() => {}),
+    band.decode().catch(() => {}),
+    document.fonts.load('60px "Hedvig Letters Serif"').catch(() => {}),
+  ])
+  await mine1
+  if (!live) return
+  cv.forEach((o, i) => {
+    o.now = label(RINGS[i], ROOMS[0], i, pick(i))
+    draw(o)
+    listen(o.b, 'pointerdown', (e) => e.preventDefault())
+    listen(o.b, 'click', () => own(i))
+  })
+  $$('.wait', S).forEach((e) => e.classList.remove('wait'))
   cv.forEach((o, i) =>
     listen(o.b, 'pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || calm || !inp.hidden || o.t < 1) return

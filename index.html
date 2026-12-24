@@ -68,6 +68,12 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Epilogue:wght@800&family=Rethink+Sans:wght@400..700&family=Hedvig+Letters+Serif:opsz@12..24&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Start on the lettering now, while the rest of the page is still on its way.
+      for (const f of ['400 17px "Rethink Sans"', '800 21px "Epilogue"', '400 17px "Geist"', '60px "Hedvig Letters Serif"'])
+        document.fonts.load(f).catch(() => {})
+    </script>
+    <link rel="preload" as="image" href="/art/glass-mark.png" crossorigin="anonymous" />
     <link rel="stylesheet" href="/src/home/base.css" />
     <link rel="stylesheet" href="/src/home/page.css" />
   </head>
