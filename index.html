@@ -2,10 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BottleBrain. The AI sommelier for wine shops</title>
     <meta name="description" content="BottleBrain turns your live inventory into an AI sommelier that guides every online customer to the right bottle, captures serious buyers, and shows you exactly what sells." />
-    <meta name="theme-color" content="#160308" />
+    <meta name="theme-color" content="#fbfaf9" />
     <link rel="canonical" href="https://www.bottlebrain.io/" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -65,12 +65,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,340..640;1,9..144,340..640&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Epilogue:wght@800&family=Rethink+Sans:wght@400..700&family=Hedvig+Letters+Serif:opsz@12..24&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/src/home/base.css" />
+    <link rel="stylesheet" href="/src/home/page.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <a class="skip" href="#page" data-to="page">Skip to the page</a>
+    <div id="dock"></div>
+    <main id="page" tabindex="-1"></main>
+    <div id="veil" aria-hidden="true"></div>
+    <script type="module" src="/src/home/main.js"></script>
   </body>
 </html>
