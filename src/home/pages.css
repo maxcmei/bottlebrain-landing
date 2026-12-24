@@ -1,0 +1,183 @@
+/* About and Contact: one calm color, one white sheet. base.css and page.css do the rest. */
+/* Hidden until the lettering is here, so nothing changes size once you can see it. pages.js lifts this, and so does a timer in the page itself. */
+html.wait #page {
+  opacity: 0;
+}
+.sheet {
+  background: #fff;
+  border-radius: 32px;
+  box-shadow: 0 30px 70px rgba(40, 20, 30, 0.13);
+}
+.sheet a:not(.more),
+.sheet .more b {
+  text-decoration: underline;
+  text-decoration-color: rgba(139, 18, 56, 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+.sheet a:not(.more):hover,
+.sheet .more:hover b {
+  text-decoration-color: currentColor;
+}
+
+/* ---- About: one letter ---- */
+.ab {
+  background: var(--tn);
+  padding: clamp(116px, 17svh, 180px) 0 clamp(80px, 9vw, 140px);
+}
+.ab h1 {
+  text-align: center;
+  font-size: clamp(42px, 5.4vw, 84px);
+  line-height: 1.02;
+}
+.ab .lede {
+  text-align: center;
+  margin: 16px auto 0;
+  color: var(--ink);
+}
+.ltr {
+  max-width: 800px;
+  margin: clamp(40px, 4.6vw, 68px) auto 0;
+  padding: clamp(36px, 5.6vw, 80px) clamp(24px, 6.4vw, 88px);
+}
+.ltr p {
+  font-size: clamp(17.5px, 1.35vw, 19.5px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.ltr p + p {
+  margin-top: 1.25em;
+}
+.ltr p:first-child {
+  font-size: clamp(26px, 2.5vw, 36px);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.ltr a:not(.more) {
+  font-weight: 500;
+  color: var(--accent);
+}
+.ltr .sig {
+  margin-top: 0.35em !important;
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+.fnd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-top: 14px;
+}
+.fnd a {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16.5px;
+}
+.ltr .fnd + p {
+  margin-top: 26px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- Contact: three ways to reach a person ---- */
+.ct {
+  background: var(--tn);
+}
+.ct .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
+  min-height: min(100svh, 860px);
+  padding-block: clamp(104px, 14svh, 150px) clamp(56px, 7vw, 90px);
+}
+.ct h1 {
+  font-size: clamp(46px, 6.2vw, 96px);
+  line-height: 0.98;
+}
+.ct .lede {
+  margin-top: 22px;
+  max-width: 25em;
+  color: #33453f;
+}
+.ways {
+  padding: 8px clamp(24px, 2.8vw, 40px);
+}
+.ways li {
+  padding: 28px 0 20px;
+}
+.ways li + li {
+  border-top: 1px solid var(--line);
+}
+.ways li:last-child {
+  padding-bottom: 28px;
+}
+.ways h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.ways p {
+  margin-top: 7px;
+  color: var(--soft);
+  font-size: 16.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.ways .more {
+  margin-top: 6px;
+  color: var(--accent);
+  font-size: 17px;
+}
+.ways .more b {
+  font-weight: 500;
+}
+.ct + .end {
+  margin-top: 0;
+}
+.pts {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+  color: var(--ink);
+}
+.pts li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  align-items: start;
+  line-height: 1.4;
+}
+.pts .i {
+  margin-top: 2px;
+}
+.end form.ask .fine {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 15px;
+  color: #4d3a14;
+}
+.foot a[aria-current] {
+  text-decoration: underline;
+}
+@media (max-width: 980px) {
+  .ct .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 44px;
+  }
+}
+@media (max-width: 600px) {
+  .sheet {
+    border-radius: 24px;
+  }
+  .ltr,
+  .ways {
+    margin-inline: -12px;
+  }
+}

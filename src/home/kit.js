@@ -170,11 +170,23 @@ export const more = (id, t) => `<a class="more" href="#${id}">${t}${icon('arrow'
 // Every demo button on the site is this one: same words, same place to go, and it fills with wine from wherever your pointer comes in.
 const roll =
   '<span class="t"><span>Request a demo</span><span aria-hidden="true">Request a demo</span></span>'
-export const demo = (c = '') => `<a class="btn go ${c}" data-to="demo" href="#demo">${roll}</a>`
-export const nav = (at = '') =>
-  `<header class="nav"><a href="#${at ? 'home' : 'top'}" class="home" ${at ? '' : 'data-to="top" title="Back to the top"'}>${mark}<svg class="ua" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M6 11.500l6-6 6 6"/></svg></a><nav aria-label="Features">${FEATURES.map(([id, t, c]) => `<a href="#${id}"${id === at ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div class="nav-end"><a class="login" href="${LOGIN}">Log in</a>${demo('small')}<button class="mnb" aria-expanded="false">Menu</button></div><div class="mnu" hidden>${FEATURES.map(([id, t, c, i, d]) => `<a href="#${id}" style="--c:${c}"><i>${icon(i, 20)}</i><span><b>${t}</b>${d}</span></a>`).join('')}</div></header>`
-export const footer = (h, p) =>
-  `<section class="end" id="demo"><div class="wrap"><h2>${h}</h2><p>${p}</p><form class="ask" novalidate><div><label for="ask-name">Full name</label><input id="ask-name" name="name" type="text" autocomplete="name" placeholder="Your full name"><p class="er" id="ask-name-er" hidden></p></div><div><label for="ask-shop">Shop name</label><input id="ask-shop" name="organization" type="text" autocomplete="organization" placeholder="Your shop name"><p class="er" id="ask-shop-er" hidden></p></div><div><label for="ask-mail">Email</label><input id="ask-mail" name="email" type="email" autocomplete="email" placeholder="you@shop.com"><p class="er" id="ask-mail-er" hidden></p></div><button class="btn go">${roll}</button></form><p class="said" role="status"></p></div></section><footer class="foot"><div class="wrap"><div class="f1">${mark}<nav aria-label="All pages">${FEATURES.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<a href="/about">Our story</a><a href="/contact">Contact</a><a href="${LOGIN}">Log in</a></nav></div><div class="f2"><span>Names, wines, prices and counts on this page are examples.</span><a href="https://www.petitphilippe.com/" rel="noopener">See it live at Petit Philippe</a><button data-to="top">Back to the top${icon('up', 16)}</button></div></div></footer>`
+export const demo = (c = '', to = '#demo') =>
+  `<a class="btn go ${c}" ${to === '#demo' ? 'data-to="demo" ' : ''}href="${to}">${roll}</a>`
+// base is '/' on About and Contact, which are files of their own: from there every link goes back to the homepage's file first.
+export const nav = (at = '', { base = '', ask = '#demo' } = {}) =>
+  `<header class="nav">${base ? `<a href="/" class="home">${mark}</a>` : `<a href="#${at ? 'home' : 'top'}" class="home" ${at ? '' : 'data-to="top" title="Back to the top"'}>${mark}<svg class="ua" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M6 11.500l6-6 6 6"/></svg></a>`}<nav aria-label="Features">${FEATURES.map(([id, t, c]) => `<a href="${base}#${id}"${id === at ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div class="nav-end"><a class="login" href="${LOGIN}">Log in</a>${demo('small', ask)}<button class="mnb" aria-expanded="false">Menu</button></div><div class="mnu" hidden>${FEATURES.map(([id, t, c, i, d]) => `<a href="${base}#${id}" style="--c:${c}"><i>${icon(i, 20)}</i><span><b>${t}</b>${d}</span></a>`).join('')}</div></header>`
+export const ending = (h, p, points = '', fine = '') =>
+  `<section class="end" id="demo"><div class="wrap"><h2>${h}</h2><p>${p}</p>${points}<form class="ask" novalidate><div><label for="ask-name">Full name</label><input id="ask-name" name="name" type="text" autocomplete="name" placeholder="Your full name"><p class="er" id="ask-name-er" hidden></p></div><div><label for="ask-shop">Shop name</label><input id="ask-shop" name="organization" type="text" autocomplete="organization" placeholder="Your shop name"><p class="er" id="ask-shop-er" hidden></p></div><div><label for="ask-mail">Email</label><input id="ask-mail" name="email" type="email" autocomplete="email" placeholder="you@shop.com"><p class="er" id="ask-mail-er" hidden></p></div><button class="btn go">${roll}</button>${fine}</form><p class="said" role="status"></p></div></section>`
+export const foot = (at = '', base = '') =>
+  `<footer class="foot"><div class="wrap"><div class="f1">${mark}<nav aria-label="All pages">${FEATURES.map(([id, t]) => `<a href="${base}#${id}">${t}</a>`).join('')}${[
+    ['about', 'Our story'],
+    ['contact', 'Contact'],
+  ]
+    .map(([id, t]) => `<a href="/${id}"${id === at ? ' aria-current="page"' : ''}>${t}</a>`)
+    .join(
+      '',
+    )}<a href="${LOGIN}">Log in</a></nav></div><div class="f2"><span>${base ? '' : 'Names, wines, prices and counts on this page are examples.'}</span><a href="https://www.petitphilippe.com/" rel="noopener">See it live at Petit Philippe</a><button data-to="top">Back to the top${icon('up', 16)}</button></div></div></footer>`
+export const footer = (h, p) => ending(h, p) + foot()
 export const shot = (k, alt) =>
   `<img class="btl" src="/art/tile-${k}-s.webp" alt="${alt ?? `${WINES[k].name} ${WINES[k].type} ${WINES[k].year}`}" loading="lazy" decoding="async">`
 export const money = (n) => '$' + n.toLocaleString()
