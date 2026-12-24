@@ -14,6 +14,9 @@ npm run build    # production build (run before pushing)
 
 ## Homepage (`src/home`)
 
+- First load: nothing shows until the lettering is in, and the opening works out its sizes before it
+  waits for any picture. Keep both, or the page visibly changes size as it loads. The opening's
+  pictures download first; everything further down waits its turn (`later` in `main.js`).
 - `main.js` puts the page together and handles getting around. The homepage and the six feature
   pages (`/#questions`, `/#scanning`, …) are one HTML file. The feature list is `FEATURES` in
   `kit.js`; the About/Contact menu and footer repeat it, so change them together.
