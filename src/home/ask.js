@@ -2,7 +2,7 @@
 // The sending code is imported up front on purpose. Fetched on submit, it was missing for any tab opened before a site update, and the request was lost.
 import emailjs from '@emailjs/browser'
 import { $, listen } from './kit.js'
-const SERVICE_ID = 'service_mwfwa1j',
+const SERVICE_ID = 'service_0792mls',
   TEMPLATE_ID = 'template_0i3svqi',
   PUBLIC_KEY = 'VHggPRybpobmYwyWZ'
 const FIELDS = [
