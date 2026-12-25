@@ -123,7 +123,7 @@ export function runCamera(
       ready(false)
       gh.classList.remove('see')
       frame(i)
-      say('Looking for the bottle')
+      if (!i) say('Looking for the bottle')
       if (i)
         await tween(
           360,
@@ -137,15 +137,15 @@ export function runCamera(
       if (!ok()) return
       gh.classList.remove('hide')
       lv.classList.remove('hide')
-      await hold(i ? 90 : 300, ok)
+      await hold(i ? 90 : 1000, ok)
       gh.classList.add('see')
       for (const [t, to] of fix) {
         if (!ok()) return
         say(t, 0, 'phone')
-        await hold(i ? 140 : 340, ok)
+        await hold(i ? 550 : 700, ok)
         const a = { ...s }
         await tween(
-          i ? 300 : 440,
+          i ? 500 : 650,
           (p) => {
             const e = ease(p)
             for (const k in to) s[k] = a[k] + (to[k] - a[k]) * e
@@ -157,7 +157,7 @@ export function runCamera(
       if (!ok()) return
       ready(true)
       say('Looks good. Take the photo.', 1)
-      await hold(i ? 220 : 400, ok)
+      await hold(i ? 900 : 1300, ok)
       if (!ok()) return
       sh.classList.add('p')
       fl.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' })
@@ -167,7 +167,7 @@ export function runCamera(
       gh.classList.add('hide')
       lv.classList.add('hide')
       say('Got it.', 1)
-      await tween(i ? 780 : 1350, (p) => setLift(LF[i], p, s), ok)
+      await tween(i ? 850 : 1500, (p) => setLift(LF[i], p, s), ok)
       if (!ok()) return
       await hold(120, ok)
       if (!ok()) return

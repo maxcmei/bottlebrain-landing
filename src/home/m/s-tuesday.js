@@ -73,8 +73,8 @@ export function start(el) {
     say = $('.nw p', el),
     ag = $('.ag2', el),
     ct = $('.ct2', el),
-    LEN = 7600,
-    LEAD = 900
+    LEN = 8400,
+    LEAD = 2200
   let live = true,
     run = 0,
     said = -1,

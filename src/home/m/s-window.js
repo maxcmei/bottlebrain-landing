@@ -5,6 +5,7 @@ import {
   calm,
   span,
   clamp,
+  read,
   reel,
   warm,
   listen,
@@ -156,7 +157,7 @@ export function start(el) {
       cur.classList.add('hit')
       go(k)
       say(`<b>${b.textContent.trim()}.</b> ${t}`)
-      await wait(3400)
+      await wait(Math.max(3400, read(cp.textContent)))
     }
     cur.style.opacity = 0
     if (live && !hands) {
@@ -168,9 +169,9 @@ export function start(el) {
     S,
     fr,
     [
-      [0.1, 1100],
+      [0.1, 1900],
       [0.2, 500],
-      [0.7, 4200],
+      [0.7, 10000],
       [0.84, 900],
     ],
     (p) => {
@@ -185,7 +186,7 @@ export function start(el) {
       let now = -1
       pn.forEach((e, i) => {
         const a = 0.2 + i * 0.1,
-          t = span(p, a, a + 0.062),
+          t = span(p, a, a + 0.048),
           b = side[i],
           tx = b.offsetLeft - (m ? row.scrollLeft : 0) + b.offsetWidth / 2,
           ty = b.offsetTop + b.offsetHeight / 2,
