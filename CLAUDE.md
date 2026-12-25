@@ -31,9 +31,11 @@ npm run build    # production build (run before pushing)
 - **The bar never moves, hides or changes shape.** Clear at the very top, frosted after that.
   The frosted layer is 2.4× the bar's height and masked back to size on purpose: Chrome only
   blurs what is directly behind it, so a bar-sized one flashes as bright things cross its edge.
-- **Don't hold the page still.** Only "Watch one bottle" does, for one screen, on computers only
-  (`HOLD` in `kit.js`), plus the stacked emails. Everything else plays on its own clock with
-  `reel()` while the page scrolls freely.
+- **Don't hold the page still.** Only the stacked emails stick, and they keep moving with the scroll.
+  Everything else plays on its own clock while the page scrolls freely.
+- **Time to read.** A line that changes by itself stays up at least two seconds, longer when there is
+  more to read: `read(text)` in `kit.js`. Use fewer lines before slowing an animation down.
+- "Watch one bottle" plays through once by itself. Clicking a step goes there and stays there.
 - `--dock` is the bar's height. Anything sticky starts below it.
 - `ask.js` is the demo form on the homepage and on Contact. It holds the live EmailJS account,
   template and field names. Preserve them exactly.

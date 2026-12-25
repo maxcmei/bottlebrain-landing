@@ -4,6 +4,8 @@ export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 export const $ = (q, r = document) => r.querySelector(q),
   $$ = (q, r = document) => [...r.querySelectorAll(q)]
 export const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms))
+// How long a line has to stay up before it may change by itself: never under two seconds, and longer when there's more to read.
+export const read = (t) => Math.max(2000, 900 + 240 * t.trim().split(/\s+/).length)
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)),
   mix = (a, b, t) => a + (b - a) * t,
   span = (t, a, b) => {
@@ -145,12 +147,13 @@ const I = {
   pen: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
   phone: 'M7 3h10v18H7zM11 18h2',
   bag: 'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2',
+  pause: 'M8.500 5v14M15.500 5v14',
+  play: 'M8 5l11 7-11 7z',
+  again: 'M4 4.500v5h5M4.700 9.500a8 8 0 1 1-.500 4.500',
 }
 export const icon = (n, s = 18) =>
   `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`
-// Only a proper computer window ever holds a section still, and only for a moment. Phones and tablets standing up never do.
-export const HOLD = matchMedia('(min-width:861px) and (min-height:560px)'),
-  PHONE = matchMedia('(max-width:860px) and (min-height:521px),(max-width:559px)')
+export const PHONE = matchMedia('(max-width:860px) and (min-height:521px),(max-width:559px)')
 export const phone = () => PHONE.matches
 export const mark =
   '<span class="mark" role="img" aria-label="BottleBrain">BottleBra<i aria-hidden="true"></i>n</span>'

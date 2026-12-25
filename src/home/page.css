@@ -37,20 +37,10 @@ body {
   width: 100%;
   height: 100%;
   display: block;
-} /* One section may hold still for a moment on a computer. Nothing does on a phone. */
+}
 .stick {
   position: relative;
   overflow: clip;
-}
-@media (min-width: 861px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
-  .hold {
-    height: 200svh;
-  }
-  .hold .stick {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
 }
 img.ph0 {
   display: block;

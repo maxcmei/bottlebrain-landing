@@ -42,7 +42,7 @@ export async function playChat(box, lines, { gap = 620, still = () => false } = 
         ? `<div class="pick"><img class="btl" src="/art/color-${v}-s.webp" alt=""><span><b>${WINES[v].name}</b>${WINES[v].type} ${WINES[v].year}</span><b>${money(WINES[v].price)}</b></div>`
         : `<p class="${who === 'me' ? 'me' : ''}">${v}</p>`,
     )
-    await wait(who === 'me' ? 420 : 260)
+    await wait(who === 'wine' ? 600 : 300 + 60 * v.split(' ').length)
     if (!ok()) return false
   }
   return true

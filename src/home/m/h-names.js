@@ -527,7 +527,7 @@ export async function start(el) {
     }
     return m.decode().catch(() => {})
   }
-  await wait(4400)
+  await wait(6600)
   while (live) {
     const n = (room + 1) % ROOMS.length
     await load(n)
@@ -548,6 +548,6 @@ export async function start(el) {
       cv.forEach((_, j) => spin(j, j * 120))
       tell(i, 1300 + i * 112)
     }
-    await wait(6200)
+    await wait(8000)
   }
 }

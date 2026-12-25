@@ -368,7 +368,7 @@ function start(el, id) {
         $('.wr h3', el).textContent = `${w.name} ${w.type}`
         await type($('.wr p', el), w.long, 17)
         if (calm) return
-        await wait(4200)
+        await wait(5600)
       }
     })()
   }
@@ -451,7 +451,7 @@ function start(el, id) {
           ],
           { duration: 600, easing: 'cubic-bezier(.16,1,.3,1)' },
         )
-        await wait(6200)
+        await wait(9000)
       }
     })()
   }
